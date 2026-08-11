@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * 두드림(DoDream) — design tokens
+ * Colour names and values come straight from the brand spec.
+ */
+@theme {
+  --color-ink-navy: #0b1220;
+  --color-deep-indigo: #141c30;
+  --color-warm-glow: #ffb05c;
+  --color-signal-teal: #4fd8c4;
+  --color-mist-white: #f3efe6;
+  --color-stone-grey: #7c8494;
+
+  /* Headline serif, body/UI sans, numerals + labels mono. */
+  --font-display: "Gowun Batang", serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/*
+ * The audience includes older and low-vision users, so the base size is
+ * raised above the 16px floor and line-height is generous throughout.
+ */
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+  background-color: var(--color-ink-navy);
+  /* Keeps form controls and scrollbars dark instead of flashing white. */
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * No background-color here on purpose. The scene layer is a fixed element at
+ * `z-index: -10`, and a negative-z descendant paints above the root
+ * background but *below* an ancestor's own background — so painting the body
+ * would hide the backdrop and the canvas entirely. `html` carries the colour.
+ */
+body {
+  color: var(--color-mist-white);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /*
+   * Korean has no spaces inside a word, so the default `break-word` splits
+   * 지팡이 into 지/팡이 at a line end. `keep-all` breaks on spaces between
+   * 어절 instead; `break-word` stays as the escape hatch for a long unbroken
+   * Latin string that would otherwise overflow.
+   */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/*
+ * A single, unmistakable focus treatment. Two-tone so it stays visible on
+ * both the near-black base and the warm-glow filled buttons.
+ */
+:focus-visible {
+  outline: 3px solid var(--color-warm-glow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: var(--color-warm-glow);
+  color: var(--color-ink-navy);
+}
+
+/*
+ * Scroll reveals, done with scroll-driven CSS animations rather than an
+ * IntersectionObserver. No JavaScript, no hydration cost, and — crucially —
+ * no flash of hidden content: browsers without `animation-timeline` simply
+ * render everything visible, which is the correct fallback.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: dodream-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 30%;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes dodream-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
