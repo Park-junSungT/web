@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cached upstream font sources for scripts/build-fonts.mjs (~25MB)
+.font-cache/

@@ -1,0 +1,35 @@
+/*
+ * Self-hosted, page-exact webfont subsets. Regenerate with
+ * `npm run build:fonts` after changing copy — see scripts/build-fonts.mjs.
+ *
+ * Licences:
+ *   Pretendard    — SIL OFL 1.1, © 2021 Kil Hyung-jin
+ *   Gowun Batang  — SIL OFL 1.1, © 2020 Yanghee Ryu
+ *   (see public/fonts/LICENSE.txt)
+ */
+
+/* Body and UI. Variable weight axis is preserved through the subset. */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-style: normal;
+  font-weight: 45 920;
+  font-display: swap;
+  src: url("/fonts/pretendard-subset.woff2") format("woff2-variations");
+}
+
+/* Headline serif. */
+@font-face {
+  font-family: "Gowun Batang";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/gowun-batang-400-subset.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gowun Batang";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/gowun-batang-700-subset.woff2") format("woff2");
+}
